@@ -45,8 +45,8 @@ export const LiveMap: React.FC<LiveMapProps> = ({ onBack }) => {
     // 3 Rows of long tables, seats on both sides
     [100, 180, 260].forEach(y => {
         for(let i=0; i<6; i++) {
-            addSeat(50 + (i * 35), y - 15, 0.4); // Top side
-            addSeat(50 + (i * 35), y + 15, 0.4); // Bottom side
+            addSeat(95 + (i * 35), y - 15, 0.4); // Top side
+            addSeat(95 + (i * 35), y + 15, 0.4); // Bottom side
         }
     });
 
@@ -54,7 +54,7 @@ export const LiveMap: React.FC<LiveMapProps> = ({ onBack }) => {
     // 3 Rows of individual desks
     [400, 460, 520].forEach(y => {
         for(let i=0; i<5; i++) {
-            addSeat(60 + (i * 45), y, 0.7);
+            addSeat(105 + (i * 45), y, 0.7);
         }
     });
 
@@ -68,15 +68,15 @@ export const LiveMap: React.FC<LiveMapProps> = ({ onBack }) => {
 
     // 4. PRIVATE PODS (Middle Right - Yellow Rooms)
     // Room 1
-    addSeat(580, 280, 0.5); addSeat(620, 280, 0.5);
-    addSeat(580, 320, 0.5); addSeat(620, 320, 0.5);
+    addSeat(560, 280, 0.5); addSeat(600, 280, 0.5);
+    addSeat(560, 320, 0.5); addSeat(600, 320, 0.5);
     // Room 2
-    addSeat(700, 280, 0.5); addSeat(740, 280, 0.5);
-    addSeat(700, 320, 0.5); addSeat(740, 320, 0.5);
+    addSeat(680, 280, 0.5); addSeat(720, 280, 0.5);
+    addSeat(680, 320, 0.5); addSeat(720, 320, 0.5);
 
     // 5. COMPUTER LAB (Bottom Right - Grey Desks)
     [450, 510].forEach(y => {
-        addSeat(600, y, 0.6); addSeat(650, y, 0.6); addSeat(700, y, 0.6); addSeat(750, y, 0.6);
+        addSeat(560, y, 0.6); addSeat(630, y, 0.6); addSeat(680, y, 0.6); addSeat(730, y, 0.6);
     });
 
     return generatedSeats;
@@ -98,8 +98,8 @@ export const LiveMap: React.FC<LiveMapProps> = ({ onBack }) => {
     setReportStage('CHECKING');
     
     setTimeout(() => {
-        // SPECIAL TEST CASE: If Seat ID is 100, reject the report
-        if (selectedSeat && selectedSeat.id === 100) {
+        // SPECIAL TEST CASE: If Seat ID is 154, show camera mismatch error
+        if (selectedSeat && selectedSeat.id === 154) {
             setReportStage('FAILURE');
             setTimeout(() => {
                 closePopup();
@@ -155,9 +155,6 @@ export const LiveMap: React.FC<LiveMapProps> = ({ onBack }) => {
             {/* 1. ARCHITECTURAL SVG LAYER */}
             <svg className="absolute inset-0 w-full h-full bg-[#f8fafc]" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
                 <defs>
-                    <pattern id="carpet" width="4" height="4" patternUnits="userSpaceOnUse">
-                        <circle cx="2" cy="2" r="0.5" fill="#94a3b8" opacity="0.2"/>
-                    </pattern>
                     <pattern id="tile" width="20" height="20" patternUnits="userSpaceOnUse">
                         <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" strokeWidth="1"/>
                     </pattern>
@@ -165,18 +162,21 @@ export const LiveMap: React.FC<LiveMapProps> = ({ onBack }) => {
 
                 {/* --- ZONES --- */}
                 
-                {/* 1. COLLAB ZONE (Top Left) */}
-                <rect x="20" y="20" width="300" height="300" fill="#f0fdf4" stroke="#86efac" strokeWidth="2" />
-                <rect x="20" y="20" width="300" height="300" fill="url(#tile)" opacity="0.5" />
-                <text x="40" y="50" className="text-xs font-bold fill-emerald-600 uppercase tracking-widest">Collaboration Area</text>
+                {/* 1. COLLAB ZONE - Green boundary around 6 rows x 6 columns of dots */}
+                <rect x="-60" y="70" width="310" height="220" fill="none" stroke="#86efac" strokeWidth="3" rx="8" />
+                <text x="0" y="50" className="text-xs font-bold fill-emerald-600 uppercase tracking-widest">Collaboration Area</text>
                 
-                {/* 2. QUIET STACKS (Bottom Left) */}
-                <rect x="20" y="340" width="300" height="240" fill="#eff6ff" stroke="#93c5fd" strokeWidth="2" />
-                <rect x="20" y="340" width="300" height="240" fill="url(#carpet)" opacity="0.5" />
-                <text x="40" y="370" className="text-xs font-bold fill-blue-600 uppercase tracking-widest">Quiet Stacks</text>
-
+                {/* Carpet between rows in collab area */}
+                <rect x="-50" y="130" width="290" height="25" fill="#86efac" opacity="0.2" rx="4" />
+                <rect x="-50" y="210" width="290" height="25" fill="#86efac" opacity="0.2" rx="4" />
+                
+                {/* 2. QUIET STACKS - Blue boundary around dots */}
+                <rect x="-60" y="375" width="325" height="170" fill="none" stroke="#93c5fd" strokeWidth="3" rx="8" />
+                <text x="40" y="350" className="text-xs font-bold fill-blue-600 uppercase tracking-widest">Quiet Stacks</text>
+                {/* Carpet between rows in quiet stacks */}
+                <rect x="-50" y="435" width="305" height="15" fill="#93c5fd" opacity="0.2" rx="4" />
+                <rect x="-50" y="495" width="305" height="15" fill="#93c5fd" opacity="0.2" rx="4" />
                 {/* 3. CENTRAL HUB (Middle Strip) */}
-                <rect x="340" y="20" width="160" height="560" fill="#f1f5f9" />
                 {/* Stairs/Elevators */}
                 <rect x="360" y="200" width="120" height="80" fill="#cbd5e1" rx="4" />
                 <path d="M360,200 L480,280" stroke="#fff" strokeWidth="2" />
@@ -184,49 +184,20 @@ export const LiveMap: React.FC<LiveMapProps> = ({ onBack }) => {
                 <text x="420" y="245" textAnchor="middle" className="text-[10px] font-bold fill-slate-500">SERVICES</text>
 
                 {/* 4. MEETING ROOM (Top Right) */}
-                <rect x="520" y="20" width="260" height="200" fill="#faf5ff" stroke="#d8b4fe" strokeWidth="4" />
-                <text x="540" y="50" className="text-xs font-bold fill-purple-600 uppercase tracking-widest">Conf. Room A</text>
-                {/* Door */}
-                <path d="M520,180 L520,220" stroke="white" strokeWidth="6" />
+                <rect x="640" y="65" width="230" height="120" fill="none" stroke="#d8b4fe" strokeWidth="3" rx="8" />
+                <text x="660" y="50" className="text-xs font-bold fill-purple-600 uppercase tracking-widest">Conf. Room A</text>
 
                 {/* 5. PRIVATE PODS (Middle Right) */}
-                <rect x="520" y="240" width="260" height="140" fill="#fffbeb" stroke="#fcd34d" strokeWidth="4" />
-                <text x="540" y="270" className="text-xs font-bold fill-amber-600 uppercase tracking-widest">Study Pods</text>
-                {/* Wall divider */}
-                <path d="M650,240 L650,380" stroke="#fcd34d" strokeWidth="2" />
+                <rect x="600" y="235" width="290" height="120" fill="none" stroke="#fcd34d" strokeWidth="3" rx="8" />
+                <text x="620" y="220" className="text-xs font-bold fill-amber-600 uppercase tracking-widest">Study Pods</text>
+                {/* Carpet divider in private pods */}
+                <rect x="608" y="285" width="274" height="15" fill="#fcd34d" opacity="0.2" rx="4" />
 
                 {/* 6. COMPUTER LAB (Bottom Right) */}
-                <rect x="520" y="400" width="260" height="180" fill="#f3f4f6" stroke="#d1d5db" strokeWidth="2" />
-                <text x="540" y="430" className="text-xs font-bold fill-gray-600 uppercase tracking-widest">Tech Lab</text>
-
-
-                {/* --- FURNITURE --- */}
-
-                {/* Collab Tables (Green) */}
-                {[100, 180, 260].map((y, i) => (
-                    <rect key={i} x="40" y={y-10} width="220" height="20" rx="4" fill="#dcfce7" stroke="#86efac" strokeWidth="2" />
-                ))}
-
-                {/* Quiet Carrels (Blue) */}
-                {[400, 460, 520].map((y, i) => (
-                   <g key={i}>
-                       {[0, 1, 2, 3, 4].map((col) => (
-                           <rect key={col} x={50 + (col*45)} y={y-15} width="25" height="30" fill="#dbeafe" stroke="#93c5fd" strokeWidth="1" />
-                       ))}
-                   </g>
-                ))}
-
-                {/* Meeting Table (Purple Round) */}
-                <circle cx="650" cy="120" r="45" fill="#f3e8ff" stroke="#d8b4fe" strokeWidth="2" />
-
-                {/* Pod Tables (Yellow Square) */}
-                <rect x="560" y="290" width="80" height="40" rx="4" fill="#fef3c7" stroke="#fcd34d" strokeWidth="2" />
-                <rect x="680" y="290" width="80" height="40" rx="4" fill="#fef3c7" stroke="#fcd34d" strokeWidth="2" />
-
-                {/* Computer Desks (Grey) */}
-                {[450, 510].map((y, i) => (
-                    <rect key={i} x="580" y={y-10} width="180" height="20" rx="2" fill="#e5e7eb" stroke="#d1d5db" strokeWidth="2" />
-                ))}
+                <rect x="600" y="415" width="290" height="130" fill="none" stroke="#d1d5db" strokeWidth="3" rx="8" />
+                <text x="620" y="400" className="text-xs font-bold fill-gray-600 uppercase tracking-widest">Tech Lab</text>
+                {/* Carpet between rows in computer lab */}
+                <rect x="608" y="470" width="274" height="15" fill="#d1d5db" opacity="0.2" rx="4" />
             </svg>
 
             {/* 2. INTERACTIVE SEATS LAYER */}
@@ -348,9 +319,9 @@ export const LiveMap: React.FC<LiveMapProps> = ({ onBack }) => {
                                     <Ban className="w-10 h-10" />
                                 </div>
                                 <div>
-                                    <h3 className="text-2xl font-black text-slate-900">Wrong Update</h3>
+                                    <h3 className="text-2xl font-black text-slate-900">Not Matching</h3>
                                     <p className="text-slate-500 font-medium px-2 pt-2 text-sm leading-relaxed">
-                                        Our sensors confirmed this seat is occupied. False reporting may lead to account restrictions.
+                                        This report does not match with the camera results. Please verify and try again.
                                     </p>
                                 </div>
                             </div>

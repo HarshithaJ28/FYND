@@ -89,15 +89,15 @@ export const Dashboard: React.FC<DashboardProps> = ({ onBack, onViewLiveMap }) =
   const theme = getTheme(currentFloor.color);
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-indigo-100 overflow-hidden flex flex-col">
+    <div className="h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-indigo-100 overflow-hidden flex flex-col">
       
       {/* Header */}
-      <header className="px-6 py-5 flex items-center justify-between z-20 bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0">
+      <header className="px-6 py-4 flex items-center justify-between z-20 bg-white/80 backdrop-blur-md border-b border-slate-200 flex-shrink-0">
         <div className="flex items-center gap-4">
            <button onClick={onBack} className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200 group">
                <ArrowLeft className="w-5 h-5 text-slate-500 group-hover:text-black transition-colors" />
            </button>
-           <h1 className="text-xl font-black tracking-tighter">FYND <span className="text-slate-300 font-light">|</span> <span className="text-indigo-600 font-bold text-sm tracking-wide">LIVE MONITOR</span></h1>
+           <h1 className="text-lg font-black tracking-tighter">FYND <span className="text-slate-300 font-light">|</span> <span className="text-indigo-600 font-bold text-xs tracking-wide">LIVE MONITOR</span></h1>
         </div>
         <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-900 text-white rounded-full text-xs font-bold tracking-widest uppercase">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
@@ -105,17 +105,17 @@ export const Dashboard: React.FC<DashboardProps> = ({ onBack, onViewLiveMap }) =
         </div>
       </header>
 
-      <main className="flex-1 flex flex-col lg:flex-row relative">
+      <main className="flex-1 flex flex-col lg:flex-row relative overflow-hidden">
         
         {/* LEFT PANEL: 3D BUILDING INTERACTION */}
-        <div className="lg:w-5/12 relative flex items-center justify-center bg-slate-50 p-10 overflow-hidden">
+        <div className="lg:w-5/12 relative flex items-center justify-center bg-slate-50 p-4 overflow-hidden flex-shrink-0">
             {/* Background Decor */}
             <div className="absolute inset-0 opacity-30">
-                <div className="absolute top-0 left-0 w-96 h-96 bg-indigo-200 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
-                <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-200 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+                <div className="absolute top-0 left-0 w-64 h-64 bg-indigo-200 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+                <div className="absolute bottom-0 right-0 w-64 h-64 bg-cyan-200 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
             </div>
 
-            <div className="relative z-10 w-full max-w-md aspect-[3/4] flex flex-col items-center justify-center">
+            <div className="relative z-10 w-full h-full max-w-sm aspect-[3/4] flex flex-col items-center justify-center">
                 {/* 3D Stacked Floors SVG */}
                 <svg viewBox="0 0 400 600" className="w-full h-full drop-shadow-2xl">
                     <defs>
@@ -183,60 +183,60 @@ export const Dashboard: React.FC<DashboardProps> = ({ onBack, onViewLiveMap }) =
                     </g>
                 </svg>
                 
-                <p className="absolute bottom-10 text-slate-400 font-medium text-sm animate-pulse">
-                    Select a floor to view details
+                <p className="absolute bottom-4 text-slate-400 font-medium text-xs animate-pulse">
+                    Select a floor
                 </p>
             </div>
         </div>
 
         {/* RIGHT PANEL: DETAIL VIEW */}
-        <div className="lg:w-7/12 bg-white relative z-10 flex flex-col p-8 lg:p-12 shadow-2xl overflow-y-auto">
+        <div className="lg:w-7/12 bg-white relative z-10 flex flex-col p-4 lg:p-5 shadow-2xl overflow-hidden">
              
-             {/* Dynamic Content Container */}
-             <div className="max-w-xl mx-auto w-full space-y-10 animate-fade-in-up" key={selectedFloorId}>
+             {/* Dynamic Content Container - No Scrolling */}
+             <div className="max-w-2xl mx-auto w-full space-y-2 overflow-hidden flex-1 animate-fade-in-up" key={selectedFloorId}>
                 
                 {/* Header Info */}
-                <div className="space-y-4">
+                <div className="space-y-1">
                     <div className="flex items-center gap-3">
-                        <span className={`p-3 rounded-xl ${theme.light} ${theme.main}`}>
+                        <span className={`p-2 rounded-lg ${theme.light} ${theme.main}`}>
                             {currentFloor.icon}
                         </span>
-                        <span className={`px-4 py-1.5 rounded-full text-xs font-bold tracking-wider border ${theme.main} border-current opacity-80`}>
+                        <span className={`px-3 py-1 rounded-full text-xs font-bold tracking-wider border ${theme.main} border-current opacity-80`}>
                             {currentFloor.status}
                         </span>
                     </div>
                     <div>
-                        <div className="flex flex-wrap items-center gap-4 mb-2">
-                            <h2 className="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+                        <div className="flex flex-wrap items-center gap-2 mb-0.5">
+                            <h2 className="text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">
                                 {currentFloor.name}
                             </h2>
                             <button 
-                                className="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-slate-800 transition-all flex items-center gap-2 shadow-xl shadow-slate-200" 
+                                className="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-slate-800 transition-all flex items-center gap-2 shadow-lg" 
                                 onClick={onViewLiveMap}
                             >
                                 <Map className="w-3 h-3" />
-                                See Live Map
+                                Map
                             </button>
                         </div>
-                        <h3 className={`text-xl font-bold ${theme.main}`}>{currentFloor.tagline}</h3>
+                        <h3 className={`text-sm font-bold ${theme.main}`}>{currentFloor.tagline}</h3>
                     </div>
-                    <p className="text-slate-500 leading-relaxed font-medium">
+                    <p className="text-slate-500 text-xs leading-relaxed font-medium">
                         {currentFloor.description}
                     </p>
                 </div>
 
                 {/* VISUAL SEAT MAP */}
-                <div className="bg-slate-50 rounded-3xl p-8 border border-slate-100 relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 p-4 opacity-50">
-                        <LayoutGrid className="w-24 h-24 text-slate-200" />
+                <div className="bg-slate-50 rounded-2xl p-3 border border-slate-100 relative overflow-hidden group">
+                    <div className="absolute top-0 right-0 p-2 opacity-30">
+                        <LayoutGrid className="w-12 h-12 text-slate-200" />
                     </div>
 
-                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6 flex items-center gap-2">
-                        <Zap className="w-3 h-3 text-indigo-500 fill-current" /> Live Occupancy Map
+                    <h4 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+                        <Zap className="w-3 h-3 text-indigo-500 fill-current" /> Occupancy
                     </h4>
 
                     {/* The Grid */}
-                    <div className="grid grid-cols-10 gap-3 w-full">
+                    <div className="grid grid-cols-10 gap-1.5 w-full">
                         {Array.from({ length: currentFloor.total }).map((_, i) => {
                             const isOccupied = i < currentFloor.occupied;
                             return (
@@ -245,7 +245,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onBack, onViewLiveMap }) =
                                     className={`
                                         aspect-square rounded-full transition-all duration-500 
                                         ${isOccupied 
-                                            ? `${theme.bg} shadow-lg ${theme.shadow} scale-100` 
+                                            ? `${theme.bg} shadow-md ${theme.shadow} scale-100` 
                                             : 'bg-slate-200 scale-75'
                                         }
                                     `}
@@ -257,38 +257,38 @@ export const Dashboard: React.FC<DashboardProps> = ({ onBack, onViewLiveMap }) =
                     </div>
 
                     {/* Legend */}
-                    <div className="flex items-center gap-6 mt-6 text-xs font-bold text-slate-500">
+                    <div className="flex items-center gap-4 mt-2 text-xs font-bold text-slate-500">
                         <div className="flex items-center gap-2">
-                            <span className={`w-3 h-3 rounded-full ${theme.bg}`}></span> Occupied
+                            <span className={`w-2.5 h-2.5 rounded-full ${theme.bg}`}></span> Occupied
                         </div>
                         <div className="flex items-center gap-2">
-                            <span className="w-3 h-3 rounded-full bg-slate-200"></span> Available
+                            <span className="w-2.5 h-2.5 rounded-full bg-slate-200"></span> Available
                         </div>
                     </div>
                 </div>
 
                 {/* Big Stats Row */}
-                <div className="grid grid-cols-2 gap-4">
-                    <div className={`p-6 rounded-3xl bg-gradient-to-br ${theme.gradient} text-white shadow-xl ${theme.shadow} relative overflow-hidden`}>
+                <div className="grid grid-cols-2 gap-2">
+                    <div className={`p-3 rounded-2xl bg-gradient-to-br ${theme.gradient} text-white shadow-lg ${theme.shadow} relative overflow-hidden`}>
                         <div className="relative z-10">
-                            <div className="text-sm font-medium opacity-80 mb-1">Seats Remaining</div>
-                            <div className="text-5xl font-black tracking-tighter">{remaining}</div>
+                            <div className="text-xs font-medium opacity-80 mb-0.5">Seats Left</div>
+                            <div className="text-3xl font-black tracking-tighter">{remaining}</div>
                         </div>
-                        <Users className="absolute -bottom-4 -right-4 w-24 h-24 opacity-20 rotate-12" />
+                        <Users className="absolute -bottom-2 -right-2 w-12 h-12 opacity-20 rotate-12" />
                     </div>
 
-                    <div className="p-6 rounded-3xl bg-white border border-slate-100 shadow-lg text-slate-900 flex flex-col justify-center">
-                         <div className="flex items-center justify-between mb-4 border-b border-slate-50 pb-4">
-                            <div className="flex items-center gap-2 text-sm font-bold text-slate-500">
-                                <Wifi className="w-4 h-4" /> WiFi
+                    <div className="p-3 rounded-2xl bg-white border border-slate-100 shadow-lg text-slate-900 flex flex-col justify-center gap-2">
+                         <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                                <Wifi className="w-3 h-3" /> WiFi
                             </div>
-                            <div className="font-bold text-indigo-600">{currentFloor.wifiSpeed}</div>
+                            <div className="font-bold text-xs text-indigo-600">{currentFloor.wifiSpeed}</div>
                          </div>
                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2 text-sm font-bold text-slate-500">
-                                <Volume2 className="w-4 h-4" /> Noise
+                            <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                                <Volume2 className="w-3 h-3" /> Noise
                             </div>
-                            <div className={`font-bold ${currentFloor.noiseLevel === 'Silent' ? 'text-emerald-500' : currentFloor.noiseLevel === 'High' ? 'text-amber-500' : 'text-indigo-500'}`}>
+                            <div className={`font-bold text-xs ${currentFloor.noiseLevel === 'Silent' ? 'text-emerald-500' : currentFloor.noiseLevel === 'High' ? 'text-amber-500' : 'text-indigo-500'}`}>
                                 {currentFloor.noiseLevel}
                             </div>
                          </div>
