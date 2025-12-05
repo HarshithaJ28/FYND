@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FYND - Find Your Next Desk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap');
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      
+      /* Smooth Fade In Up Animation */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      .animate-fade-in-up {
+        animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      
+      .delay-100 { animation-delay: 0.1s; }
+      .delay-200 { animation-delay: 0.2s; }
+      .delay-300 { animation-delay: 0.3s; }
+
+      /* Gentle Float */
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      /* Pulse Glow */
+      @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.2); }
+        50% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.4); }
+      }
+      .animate-pulse-glow {
+        animation: pulseGlow 3s infinite;
+      }
+
+      /* Radar Animations */
+      @keyframes radarSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .animate-radar-spin {
+        animation: radarSpin 4s linear infinite;
+      }
+      
+      @keyframes pingSlow {
+        75%, 100% {
+          transform: scale(2);
+          opacity: 0;
+        }
+      }
+      .animate-ping-slow {
+        animation: pingSlow 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+      }
+
+
+      /* --- NEW ANIMATIONS FOR STORY --- */
+      
+      /* Leg Walking Cycle */
+      @keyframes walkLegLeft {
+        0%, 100% { transform: rotate(20deg); }
+        50% { transform: rotate(-20deg); }
+      }
+      @keyframes walkLegRight {
+        0%, 100% { transform: rotate(-20deg); }
+        50% { transform: rotate(20deg); }
+      }
+      .animate-leg-l { animation: walkLegLeft 1s ease-in-out infinite; transform-origin: top center; }
+      .animate-leg-r { animation: walkLegRight 1s ease-in-out infinite; transform-origin: top center; }
+
+      /* Head Bobbing while walking */
+      @keyframes headBob {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(2px); }
+      }
+      .animate-head-bob { animation: headBob 0.5s ease-in-out infinite; }
+
+      /* Background Pan */
+      @keyframes panLeft {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-200px); }
+      }
+      .animate-pan { animation: panLeft 4s linear forwards; }
+
+      /* Clock Spin */
+      @keyframes spinClock {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .animate-spin-slow { animation: spinClock 2s linear infinite; transform-origin: center; }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-white text-slate-900 overflow-x-hidden selection:bg-indigo-100 selection:text-indigo-900">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
